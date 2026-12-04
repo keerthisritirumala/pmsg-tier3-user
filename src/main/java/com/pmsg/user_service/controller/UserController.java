@@ -8,6 +8,8 @@ import com.pmsg.user_service.entity.User;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.pmsg.user_service.dto.UserRequest;
+import com.pmsg.user_service.dto.UserResponse;
 
 
 @RestController 
@@ -21,8 +23,8 @@ public class UserController {
 
 
 @PostMapping("/registerUser")
-public User registerUser(@RequestBody User user){
-    User result = userService.registerUser(user);
+public UserResponse registerUser(@RequestBody UserRequest request){
+    UserResponse result = userService.registerUser(request);
     return result;
 }   
 }
